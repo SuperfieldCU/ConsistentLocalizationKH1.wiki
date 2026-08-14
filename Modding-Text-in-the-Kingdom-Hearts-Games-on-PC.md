@@ -22,7 +22,7 @@ These are the older games that run on a proprietary Square Enix-developed game e
 
 These are the games that run on some version of the Unreal Engine, made by Epic Games. Due to this being an industry-standard engine that has who knows how many thousands of amateurs and professionals working in it every day, there is a treasure trove of information and tools made specifically for this engine that makes modding text in any of these games generally quite **EASY** (in addition to a standardized text localization system).
 
-The version of Unreal that both 0.2 and KH3 used appears to have been forked from Unreal 4.17 (the original PS4 release of 0.2 used an older version, but seems to have been updated to match KH3 when it was ported to PC - this was not just an under-the-hood change, either, as a few game mechanics in the PS4 version are subtly different to all subsequent releases). Additionally, it's been officially stated that Kingdom Hearts IV (which has not released as of this writing) will utilize Unreal 5, which will likely have a similar if not identical text modding process.
+The version of Unreal that both 0.2 and KH3 used appears to have been forked from Unreal 4.17 (the original PS4 release of 0.2 used an older version, but seems to have been updated to match KH3 when it was ported to PC - this was not just an under-the-hood change, either, as a few game mechanics in the PS4 version were altered to be more similar to KH3 than the PS4 version was). Additionally, it's been officially stated that Kingdom Hearts IV (which has not released as of this writing) will utilize Unreal 5, which will likely have a similar if not identical text modding process.
 
 ## Unity Games
 
