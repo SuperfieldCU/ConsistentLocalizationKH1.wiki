@@ -27,7 +27,7 @@ OpenKH (download latest release [here](https://github.com/OpenKH/OpenKh/releases
 
 This is the point where we have to split off and tackle each game individually.
 
-* Modding Text in Kingdom Hearts Final Mix --UNDER CONSTRUCTION--
+* [[Modding Text in Kingdom Hearts Final Mix]] --UNDER CONSTRUCTION--
 * Modding Text in Kingdom Hearts Re:Chain of Memories --UNDER CONSTRUCTION--
 * Modding Text in Kingdom Hearts II Final Mix --UNDER CONSTRUCTION--
 * Modding Text in Kingdom Hearts Birth by Sleep Final Mix --UNDER CONSTRUCTION--
