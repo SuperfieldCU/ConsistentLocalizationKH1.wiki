@@ -186,4 +186,6 @@ Warning: It is **EXTREMELY** important that you never attempt to copy the plaint
 
 Now the hex code in the lower box is that of the original file, but with the name of "Mystery Goo" changed to "Serenity Stone". Create a new file in HxD, copy the hex code from the bottom box, paste it into the hex section of the new file, and save this file in a new folder somewhere outside of the `data` folder - let's call this folder `GooBGone`, which will be the name of the mod.
 
-We've now got an altered game text file for our mod!
+We've now got an altered game text file for our mod! From here on, the process is more or less the same for most of the legacy games.
+
+Packaging Altered Files into a Mod File (Legacy) --UNDER CONSTRUCTION--
