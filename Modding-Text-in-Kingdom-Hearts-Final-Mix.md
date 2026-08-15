@@ -22,7 +22,7 @@ When you do, you will see something like this.
 
 <img width="624" height="450" alt="UK_Word.bin in HxD" src="https://github.com/user-attachments/assets/74c4e762-056d-4241-9339-619a53fb0698" />
 
-The section on the right under `Decoded text` is the `visible` contents of the file. If you opened the file in Notepad, this is what you would see. The section to the left, with the alternating columns of black and grey pairs of characters, is the corresponding hex code for each character. Before we can go further, we have to understand character encodings.
+The section on the right under `Decoded text` is the "visible" contents of the file. If you opened the file in Notepad, this is what you would see. The section to the left, with the alternating columns of black and grey pairs of characters, is the corresponding hex code for each character. Before we can go further, we have to understand character encodings.
 
 ## Character Encoding
 
@@ -170,7 +170,7 @@ Once you have the mapping set, you'll note that there are two text boxes. The to
 
 There we go! Real Kingdom Hearts text! But what's up with all of those `{eol}` things between each word?
 
-Basically, the game engine reads the `UK_Word.bin` file one text string at a time. It starts at the beginning to determine what the first string is, and it reads until it hits an "end of line character". That's the {eol}, which is how the String Mapper represents the `00` byte. This indicates the end of a string and the start of the next string. So the first string is `Attack`, the second is `Magic`, and so on. Due to this, it is VERY important that you are extremely careful about the {eol} characters! Take one out or insert a new one, and you can throw off the entire rest of the file.
+Basically, the game engine reads the `UK_Word.bin` file one text string at a time. It starts at the beginning to determine what the first string is, and it reads until it hits an "end of line character". That's the `{eol}`, which is how the String Mapper represents the `00` byte. This indicates the end of a string and the start of the next string. So the first string is `Attack`, the second is `Magic`, and so on. Due to this, it is VERY important that you are extremely careful about the `{eol}` characters! Take one out or insert a new one, and you can throw off the entire rest of the file.
 
 So now let's do what we came here to do: alter a synthesis item name.
 
@@ -180,12 +180,14 @@ Scroll through the plaintext until you find the entry for `Mystery Goo`. This ha
 
 Above is the name of Mystery Goo in the file, as well as the hex values that correspond to it. All we need to do is alter the name in the plaintext, and the hex code will automatically change to match.
 
-Warning: It is **EXTREMELY** important that you never attempt to copy the plaintext out of the String Mapper, alter it in another text editor, and then attempt to copy it back in. As annoying or suboptimal as it can be, do all of your text editing directly in the top box of the String Mapper. Other text editors don't have a concept of things like the "tent icon" or the nuances of the extended font characters, and when presented with such things, either freak out, replace them with question marks or leave them out entirely. Even the String Mapper itself has its limitations, oftentimes representing a single character with a multi-character expression (such as `{eol}`, five charcters, for the one-byte end-of-line character).
+Warning: It is **EXTREMELY** important that you never attempt to copy the plaintext out of the String Mapper, alter it in another text editor, and then attempt to copy it back in. As annoying or suboptimal as it can be, do all of your text editing directly in the top box of the String Mapper. Other text editors don't have a concept of things like the "tent icon" or the nuances of the extended font characters, and when presented with such things, either freak out, replace them with question marks or leave them out entirely. Even the String Mapper itself has its limitations, oftentimes representing a single character with a multi-character expression (such as `{eol}`, which is five characters, for the one-byte end-of-line character).
 
 <img width="637" height="288" alt="Serenity Stone" src="https://github.com/user-attachments/assets/533435e0-b4c7-4754-bdc4-a9a3e3ad9d45" />
 
 Now the hex code in the lower box is that of the original file, but with the name of "Mystery Goo" changed to "Serenity Stone". Create a new file in HxD, copy the hex code from the bottom box, paste it into the hex section of the new file, and save this file in a new folder somewhere outside of the `data` folder - let's call this folder `GooBGone`, which will be the name of the mod.
 
-We've now got an altered game text file for our mod! From here on, the process is more or less the same for most of the legacy games.
+We've now got an altered game text file for our mod! If only it was this easy for all of the text files. --OFFSET FILE EXPLANATION UNDER CONSTRUCTION--
+
+From here on, the process is more or less the same for most of the legacy games.
 
 Packaging Altered Files into a Mod File (Legacy) --UNDER CONSTRUCTION--
