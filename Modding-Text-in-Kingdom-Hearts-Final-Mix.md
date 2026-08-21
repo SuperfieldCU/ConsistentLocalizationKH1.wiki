@@ -28,7 +28,7 @@ If you would like, a more detailed technical explanation of character encodings 
 
 ## Viewing Hex Files in KH-ASCII
 
-To get ImHex displaying KH-ASCII, copy the block of text below the following image, paste it into a blank file and save it as `khascii.tbl` (the file name can technically be anything, but it must have the `.tbl` file extension). In ImHex, open the KH1 text file you want to alter and select `File` -> `Import` -> `Custom Encoding File`. Select `Browse` and choose the `khascii.tbl` file. This should add an additional block to the right of the ASCII table, and it should display readable plaintext.
+To get ImHex displaying KH-ASCII, copy the block of text below the following image, paste it into a blank file and save it as `khascii.tbl` (the file name can technically be anything, but it must have the `.tbl` file extension). In ImHex, select `File` -> `Import` -> `Custom Encoding File`. Select `Browse` and choose the `khascii.tbl` file. This should add an additional block to the right of the ASCII table, and it should display readable plaintext.
 
 <img width="667" height="554" alt="ImHex with KH-ASCII" src="https://github.com/user-attachments/assets/851cea96-2633-4c86-a0bc-4e16c73d1cf2" />
 
