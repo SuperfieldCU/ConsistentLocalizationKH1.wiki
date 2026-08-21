@@ -16,7 +16,7 @@ Either way, we'll need a way to open and edit this file. Internally at Square En
 
 Hex editing a file is kind of like editing a picture in Microsoft Paint. You get no help, no fancy tools, no guardrails against messing up. You are looking at every byte that comprises the file, in order, with no explanation. This is the main reason why I classify KH1FM as being MEDIUM to DIFFICULT - you can't avoid hex editing in this game. `UK_Word.bin` in particular is on the MEDIUM side - we'll go over some that cross over into DIFFICULT territory later.
 
-To hex edit, you will need a hex editor. While several web-based hex editors exist, you are going to want one that supports custom character encodings. One that fits the bill is (ImHex)[https://imhex.werwolv.net/], and for the rest of this guide, I will assume that you are using it. Whatever you choose, open `UK_Word.bin` in your hex editor.
+To hex edit, you will need a hex editor. While several web-based hex editors exist, you are going to want one that supports custom character encodings. One that fits the bill is [ImHex](https://imhex.werwolv.net/), and for the rest of this guide, I will assume that you are using it. Whatever you choose, open `UK_Word.bin` in your hex editor.
 
 When you do, you will see something like this.
 
