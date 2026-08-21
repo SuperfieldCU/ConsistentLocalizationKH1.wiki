@@ -30,10 +30,10 @@ If you would like, a more detailed technical explanation of character encodings 
 
 To get ImHex displaying KH-ASCII, copy the block of text below the following image, paste it into a blank file and save it as `khascii.tbl` (the file name can technically be anything, but it must have the `.tbl` file extension). In ImHex, open the KH1 text file you want to alter and select `File` -> `Import` -> `Custom Encoding File`. Select `Browse` and choose the `khascii.tbl` file. This should add an additional block to the right of the ASCII table, and it should display readable plaintext.
 
-<img width="765" height="559" alt="ImHex with KH-ASCII" src="https://github.com/user-attachments/assets/94aa41fa-282c-4ad7-82f3-9a17624350d4" />
+<img width="667" height="554" alt="ImHex with KH-ASCII" src="https://github.com/user-attachments/assets/851cea96-2633-4c86-a0bc-4e16c73d1cf2" />
 
 ```
-00={eol}
+00=|
 01= 
 02={lf}
 08={clr}
@@ -228,29 +228,29 @@ So now let's do what we came here to do: alter a synthesis item name.
 
 Scroll through the plaintext until you find the entry for `Mystery Goo`. This has always been a weird outlier in the synthesis item names. Let's make it fit a bit better and rename it to `Serenity Stone`.
 
-<img width="731" height="155" alt="Mystery Goo" src="https://github.com/user-attachments/assets/531fc126-020a-4645-ab69-f4b6ca3f3786" />
+<img width="669" height="157" alt="Mystery Goo" src="https://github.com/user-attachments/assets/d4159102-9c3a-4a3e-98b5-d05e35cf9f08" />
 
 Here's where Mystery Goo is. All we need to do is alter the name. Unfortunately, while ImHex is good at _displaying_ alternate character encodings, it's not so good at letting you _edit_ in them. Yes, it would be nice to be able to simply type "Serenity Stone" over "Mystery Goo", but that's unfortunately not how it works. So we'll have to get a little more technical.
 
 Notice how a character pair in the middle section is highlighted whenever you select a character in the KH-ASCII section. This is the underlying code for that character. So, `37` is the code for `M`. In fact, in that large code block higher on the page you copied earlier to make the `khascii.tbl` file, you'll see that there's a line that says `37=M`.
 
-<img width="723" height="51" alt="Highlight M" src="https://github.com/user-attachments/assets/2c5abb29-66d8-4118-870f-036a94a7f026" />
+<img width="667" height="50" alt="Highlight M" src="https://github.com/user-attachments/assets/40741e82-23f0-4087-9d74-f9a4371577dd" />
 
 Since we want to change this to `Serenity Stone`, we need to change that `M` to an `S`. Looking at the table, the code for `S` is `3D`. So, double-click the `37` at that location, type in `3D`, and the `M` will change to an `S`.
 
-<img width="727" height="52" alt="Systery Goo" src="https://github.com/user-attachments/assets/07506366-290c-4104-83cc-7e18314399ad" />
+<img width="664" height="51" alt="Systery Goo" src="https://github.com/user-attachments/assets/413d7fa6-f4b4-4776-96fb-b033ae6e6f80" />
 
-Repeat this for the rest of the letters until we get to the `{eol}`, which marks the end of the text string (it stands for "end of line").
+Repeat this for the rest of the letters until we get to the `|`, which marks the end of the text string.
 
-<img width="728" height="50" alt="Serenity St" src="https://github.com/user-attachments/assets/237093f3-3623-4730-ad61-da0029e61414" />
+<img width="664" height="51" alt="Serenity St" src="https://github.com/user-attachments/assets/fea1bc90-9f76-4a62-b4c2-9607810178d6" />
 
-Looks like we have a problem. `Mystery Goo` is three letters shorter than `Serenity Stone`. We'll need to insert three more characters, or bytes, before the `{eol}`. Right click on the `00` that corresponds to the `{eol}` -> `Insert`. In the "Size" field, change it to 3, since we want to insert three more bytes, and click "Set".
+Looks like we have a problem. `Mystery Goo` is three letters shorter than `Serenity Stone`. We'll need to insert three more characters, or bytes, before the `|`. Right click on the `00` that corresponds to the `|` -> `Insert`. In the "Size" field, change it to 3, since we want to insert three more bytes, and click "Set".
 
-<img width="750" height="173" alt="Insert" src="https://github.com/user-attachments/assets/49b8ead0-2f9c-4cff-a49a-9725df1c7a5f" />
+<img width="664" height="175" alt="Insert" src="https://github.com/user-attachments/assets/1376938d-cf71-4b47-a4dd-e0abb9ad4b00" />
 
 We now have the room we need. Alter the rest of the bytes.
 
-<img width="726" height="51" alt="Serenity Stone" src="https://github.com/user-attachments/assets/325a21ce-ddc8-4f5d-bc3f-f4f492dd6902" />
+<img width="664" height="50" alt="Serenity Stone" src="https://github.com/user-attachments/assets/640eae9a-9076-4395-a5ca-e93bdcc78548" />
 
 The modification is complete. Go to `File` -> `Save As...` to save the altered file to a new folder outside of the `data` folder - let's call this folder `GooBGone`, which will be the name of the mod.
 
