@@ -33,7 +33,7 @@ Allow me to introduce you to what some have decided to call KH-ASCII.
 | 0 | `00` | (end of line character) |
 | 1 | `01` | (space) |
 | 2 | `02` | (linefeed character) |
-| 8 | '08' | (color indicator) |
+| 8 | `08` | (color indicator) |
 | 9 | `09` | (extended font character) |
 | 32 | `20` | — (long dash) |
 | 33-42 | `21`-`2A` | 0-9 |
