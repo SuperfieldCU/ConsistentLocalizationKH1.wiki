@@ -135,7 +135,7 @@ Whatever the reason, this is what they decided to go for. And that's inconvenien
 
 To get ImHex displaying KH-ASCII, copy the block of text at the bottom of this page, paste it into a blank file and save it as `khascii.tbl` (the file name can technically be anything, but it must have the `.tbl` file extension). In ImHex, open the KH1 text file you want to alter and select "File" -> "Import" -> "Custom Encoding File". Select "Browse" and choose the `khascii.tbl` file. This should add an additional block to the right of the ASCII table, and it should display readable plaintext.
 
-<img width="753" height="539" alt="ImHex with KH-ASCII" src="https://github.com/user-attachments/assets/9168dd80-e2e9-4d4e-a118-4f81b549c8f8" />
+<img width="765" height="559" alt="ImHex with KH-ASCII" src="https://github.com/user-attachments/assets/94aa41fa-282c-4ad7-82f3-9a17624350d4" />
 
 ```
 00={eol}
