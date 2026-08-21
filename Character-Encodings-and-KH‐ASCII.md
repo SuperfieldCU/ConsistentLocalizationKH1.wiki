@@ -326,3 +326,5 @@ FA=┄
 FB=》
 FC=《
 ```
+
+Return to [[Modding Text in Kingdom Hearts Final Mix]]
