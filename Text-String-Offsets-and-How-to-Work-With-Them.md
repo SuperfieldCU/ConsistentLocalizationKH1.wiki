@@ -46,6 +46,63 @@ Let's change `Cure-G` to `Ace-G`. Since it's shorter, we can get rid of that las
 
 <img width="670" height="84" alt="Removed Byte" src="https://github.com/user-attachments/assets/10f5e21c-2772-466f-8b6c-ae7a3fa8e56e" />
 
-Actually, big problem. Sure, the engine will read `Ace-G` just fine, but notice how `Curaga-G` isn't at `07` `00` any more - it's at `06` `00`. If we make this change but don't change the offsets, then when the engine goes to read this file for `Curaga-G`, it will still start at offset `07` `00` and continue on to the next end-of-line character... and end up with `uraga-G`. And then it will read `ife-G`. And `ull-Life-G`. For the entire file, everything will be off by one character.
+Actually, big problem. Sure, the engine will read `Ace-G` just fine, but notice how `Curaga-G` isn't at `07` `00` any more - it's at `06` `00`. If we make this change but don't change the offsets, then when the engine goes to read this file for `Curaga-G`, it will still start at offset `07` `00` and continue on to the next end-of-line character... and end up with `uraga-G`. And then it will read `ife-G`. And `ull-Life-G`. For the entire file, after the first string, everything will be off by one character.
 
-What this means is that, wherever possible, we want to keep the original file the same size as before. If the old string was the same length, you're good! Nothing will be moved around. If it was shorter, like when we changed `Cure-G` to `Ace-G`, we need to pad the space we just opened up.
+What this means is that, wherever possible, we want to keep the original file the same size as before. If the old string was the same length, you're good! Nothing will be moved around. If it was shorter, like when we changed `Cure-G` to `Ace-G`, we need to pad the space we just opened up. Usually, padding with end-of-line characters is just fine.
+
+<img width="666" height="83" alt="Padded" src="https://github.com/user-attachments/assets/22b13bce-7b39-487a-85ad-70adc8630862" />
+
+This is another difference between text files with offsets and files without them - adding extraneous end-of-line characters to a file without offsets will screw it up very badly, but adding extras to a file with offsets won't. In the case of the image above, that second end-of-line character will never be read. To read the first string, it will start at the first character and stop at the first end-of-line character, which is the sixth. To read the next string, it will start at the eighth - completely skipping the seventh.
+
+## Sounds complicated. Why did Square bother with these "offsets" at all?
+
+As alluded to earlier, it can be a minor form of optimization. For the cost of _maybe_ an extra kilobyte per text file, you can potentially reduce how long the engine takes to parse a text file. Not exactly the most impactful thing ever, but as long as you can, you might as well. And this is where the availability of tools comes in so handy - dedicated text editors for this kind of thing can automatically calculate and recalculate the offsets in the blink of an eye when saving the file.
+
+Unfortunately, we don't have whatever tool was used by the developers and localizers to manipulate the text in the game, so we either have to make our own (which the community has actually done for KH2FM and BBSFM, hence why those are EASY) or tiptoe around these measures while hex editing, which is... a pain, but what can you do but deal with it?
+
+## But what if I am changing the string to something longer?
+
+Ah, yes. That's the big one. With a same size string, we don't have to do anything. With a smaller string, we can pad the extra length. But with a longer one, we need the extra room, and that means adding additional characters, and that means shifting the file away from the offsets that were made for it. Which would inherently mess up every offset after it.
+
+There are a few things you can do:
+
+1. Recalculate every offset starting from the string you expanded. This can be extremely tedious, time-consuming and error-prone (make a mistake, and you'll only know if you see that specific string in-game and can tell that it is messed up). Obviously, not ideal.
+2. Cannibalize a nearby unused string. If there's a string immediately after the one that needs to be expanded that isn't in use, you can have your new longer string spill over into it - it's unused, so what's the harm in screwing it up? However, this requires there to actually be a dummy string in a convenient location for you, which is obviously not always going to be the case. However, in Re:Chain of Memories, its text files tend to pad each string to the next multiple of `04` hex rather than having them be perfectly packed in, lending to some useful empty space all throughout the file that can be used up by longer strings.
+3. Place the new, longer string at the end of the file. See, while the handy program that auto-calculates the assets will put all the strings in the same order as the offsets that point to them, that's technically not required. The offsets can point anywhere, so just put the new string where there's effectively unlimited extra space! As a bonus, the space that the original, smaller string occupied is now effectively a dummy string - leading to more opportunities to utilize method #2 above!
+
+Let's try out method #3. Let's change `Warp-G` (offset `D3` `01`) to `Teleport-G`, which is four characters longer. It's in the middle of the file, so plenty of strings after it will offsets to change, and no dummy strings in sight.
+
+<img width="843" height="80" alt="Warp-G" src="https://github.com/user-attachments/assets/2afb8e36-0219-4703-9f44-17eb79bbbf04" />
+
+Go to the bottom of the file. You'll notice a `CD` at the very end, which shows up in KH-ASCII as a `Á`. I'm not entirely sure why, but Kingdom Hearts text files have a tendency to pad themselves to the next full line by adding a bunch of `CD` bytes. There's only one in this file, but there can be as many as fifteen in others. I guess they had to choose _something_ to be the padding. Regardless, we'll need some extra room. `Teleport-G` is ten characters, and we'll also need an end-of-line character, so that's eleven total. We might as well just add an entire new line. Right-click the last byte and insert `10` more characters (remember, in hex, `10` is sixteen).
+
+<img width="679" height="136" alt="Insert Line" src="https://github.com/user-attachments/assets/bc0e1d95-cdf4-4533-87f4-d5edafdb8fe0" />
+<img width="670" height="105" alt="New Line" src="https://github.com/user-attachments/assets/905ca2d4-a868-44ef-aa18-e48174177f0d" />
+
+We can now start placing our new longer string where the padding started originally. Change the `00` at the end of the now-second-to-last-line to the KH-ASCII code for `T`, which is `3E`.
+
+<img width="670" height="105" alt="T" src="https://github.com/user-attachments/assets/55a93f76-c854-4d94-b802-9df94bc5db48" />
+
+Continue on and add in the rest of the new name.
+
+<img width="668" height="106" alt="Teleport-G" src="https://github.com/user-attachments/assets/0d3a9160-cbc1-4c23-b4b0-8e5efa329341" />
+
+Since `00` is the default value for inserted bytes and also happens to be KH-ASCII's end-of-line character, we're technically done. But we might as well stick with their standard for padding and fill the space with `CD` bytes. I mean, why not? Just make sure to leave that first `00` around.
+
+<img width="672" height="105" alt="Teleport-G Finished" src="https://github.com/user-attachments/assets/6773be06-2440-4213-997f-a17d5eb120e4" />
+
+Now our altered text file is complete, but we need to point the offset to the new location. `Warp-G` was at row `01D0` and column `3` (also known as location `01D3`). So let's go to the offset file and try to find the pair `D3 01`.
+
+<img width="424" height="81" alt="Warp-G Offset" src="https://github.com/user-attachments/assets/a74c70a2-ab65-404b-b12f-153978f38391" />
+
+There it is. The first character of our new `Teleport-G` string is at row `12C0` and column `F`, or location `12CF`. So we need to change this offset to `CF` `12`.
+
+<img width="425" height="81" alt="Teleport-G Offset" src="https://github.com/user-attachments/assets/8ef86171-7561-4465-a2fc-33ec2ea33ab4" />
+
+Save both files into a new location, and you've got the altered files you need for a mod pack! You can now continue on to actually putting the mod together for installation and distribution.
+
+Packaging Altered Files into a Mod File (Legacy) --UNDER CONSTRUCTION--
+
+## Some Notes about Other Legacy Games
+
+This guide mostly focuses on Kingdom Hearts Final Mix, but as far as I am aware, all of the other legacy Kingdom Hearts games exclusively use text files with offsets, and they all put those offsets at the start of the same file rather than in a separate one. Additionally, some of them might not reverse the order of the bytes for their offsets, they might have more information than just the byte pair for each offset (for example, some have offsets that are made up of eight bytes, with the additional six bytes which contain information other than just the location of each string's start point), and those files tend to use 16-bit Shift-JIS, where each character uses two bytes instead of one even if the vast majority of characters don't need that second byte. I plan on documenting more detailed information about each of the legacy games' text formats here at some point in the future (or, at least, the ones that don't have community text editors - the ones that do are KH2FM and BBSFM, so that would be Re:Chain and DDD).
