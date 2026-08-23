@@ -254,7 +254,7 @@ We now have the room we need. Alter the rest of the bytes.
 
 The modification is complete. Go to `File` -> `Save As...` to save the altered file to a new folder outside of the `data` folder - let's call this folder `GooBGone`, which will be the name of the mod.
 
-We've now got an altered game text file for our mod! If only it was this easy for all of the text files. --OFFSET FILE EXPLANATION UNDER CONSTRUCTION--
+We've now got an altered game text file for our mod! If only it was this easy for all of the text files. If there is a file in the same directory as the one you are working on that has a very similar filename, except it contains the letters `ofs`, then that means that there are offsets associated with the text file you are working on... and that means that you have, at minimum, some additional things to be careful of and potentially additional work to do before your files are ready. Refer to [[Text String Offsets and How to Work With Them]] for more information.
 
 From here on, the process is more or less the same for most of the legacy games.
 
