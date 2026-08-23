@@ -70,7 +70,7 @@ There are a few things you can do:
 2. Cannibalize a nearby unused string. If there's a string immediately after the one that needs to be expanded that isn't in use, you can have your new longer string spill over into it - it's unused, so what's the harm in screwing it up? However, this requires there to actually be a dummy string in a convenient location for you, which is obviously not always going to be the case. However, in Re:Chain of Memories, its text files tend to pad each string to the next multiple of `04` hex rather than having them be perfectly packed in, lending to some useful empty space all throughout the file that can be used up by longer strings.
 3. Place the new, longer string at the end of the file. See, while the handy program that auto-calculates the assets will put all the strings in the same order as the offsets that point to them, that's technically not required. The offsets can point anywhere, so just put the new string where there's effectively unlimited extra space! As a bonus, the space that the original, smaller string occupied is now effectively a dummy string - leading to more opportunities to utilize method #2 above!
 
-Let's try out method #3. Let's change `Warp-G` (offset `D3` `01`) to `Teleport-G`, which is four characters longer. It's in the middle of the file, so plenty of strings after it will offsets to change, and no dummy strings in sight.
+Let's try out method #3. Let's change `Warp-G` (offset `D3` `01`) to `Teleport-G`, which is four characters longer. It's in the middle of the file, so plenty of strings after it with offsets to change, and no dummy strings in sight.
 
 <img width="843" height="80" alt="Warp-G" src="https://github.com/user-attachments/assets/2afb8e36-0219-4703-9f44-17eb79bbbf04" />
 
