@@ -67,5 +67,5 @@ The basic steps are the same regardless of which game you're tackling:
 Naturally, the "how" for each of these steps differs greatly between games. Go to the relevant page for details on how to perform each step:
 
 * [[Getting Started (Legacy)]]
-* [[Getting Started (DS)]] --UNDER CONSTRUCTION--
+* Getting Started (DS) --UNDER CONSTRUCTION--
 * Getting Started (Unreal) --UNDER CONSTRUCTION--
