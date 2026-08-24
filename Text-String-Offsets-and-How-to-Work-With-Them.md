@@ -30,7 +30,7 @@ Each offset is a two-byte pair that points directly to the first character of ea
 
 <img width="422" height="129" alt="Offset" src="https://github.com/user-attachments/assets/dd3df605-a774-433b-afee-c385f516d5f4" />
 
-To read an offset and find where it is pointing to, first, reverse the order of the bytes: `016C`. Take the first three characters, `016`, and add a `0` to the end: `0160`. This is the "row" - look for the row that ends in `0160`. The final character, `C`, is the column (all the columns start with a `0`). So, what do we find at the intersection of the `0160` row and the `C` column?
+To read an offset and find where it is pointing to, first, reverse the order of the bytes: `016C` (the reason you read them in reverse is because they are written in "little endian", as opposed to "big endian" - little endian is less convenient for humans to read, but is easier for computers). Take the first three characters, `016`, and add a `0` to the end: `0160`. This is the "row" - look for the row that ends in `0160`. The final character, `C`, is the column (all the columns start with a `0`). So, what do we find at the intersection of the `0160` row and the `C` column?
 
 <img width="669" height="85" alt="Row and Column" src="https://github.com/user-attachments/assets/3844c190-0d6a-4b60-874b-c2d6acb8a7f1" />
 
