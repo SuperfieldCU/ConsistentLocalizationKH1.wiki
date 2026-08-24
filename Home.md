@@ -47,9 +47,9 @@ Here is a more detailed breakdown of each game.
 | Kingdom Hearts Re:Chain of Memories | Legacy | DIFFICULT |
 | Kingdom Hearts II Final Mix | Legacy | EASY |
 | Kingdom Hearts Birth by Sleep Final Mix | Legacy | EASY |
+| Kingdom Hearts Dream Drop Distance HD | Legacy | DIFFICULT |
 | Kingdom Hearts 358/2 Days | DS | EASY |
 | Kingdom Hearts Re:coded | DS | MEDIUM |
-| Kingdom Hearts Dream Drop Distance HD | Legacy | DIFFICULT |
 | Kingdom Hearts 0.2 Birth by Sleep -A fragmentary passage- | Unreal | EASY |
 | Kingdom Hearts III + Re𝄌Mind | Unreal | EASY |
 | Kingdom Hearts Melody of Memory | Unity | EASY (I assume) |
